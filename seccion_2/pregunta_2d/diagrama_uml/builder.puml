@@ -1,0 +1,41 @@
+@startuml
+class SolicitudPrestamo {
+    - estudiante: Estudiante
+    - libro: Libro
+    - fechaDevolucion: Date
+    - notasEspeciales: String
+    - renovacionAutomatica: boolean
+    - numRenovaciones: int
+    ~ SolicitudPrestamo(...)
+    + getEstudiante(): Estudiante
+    + getLibro(): Libro
+    + getFechaDevolucion(): Date
+    + getNotasEspeciales(): String
+    + isRenovacionAutomatica(): boolean
+    + getNumRenovaciones(): int
+}
+
+class SolicitudPrestamoBuilder {
+    - estudiante: Estudiante
+    - libro: Libro
+    - fechaDevolucion: Date
+    - notasEspeciales: String
+    - renovacionAutomatica: boolean
+    - numRenovaciones: int
+    + conEstudiante(estudiante: Estudiante): SolicitudPrestamoBuilder
+    + conLibro(libro: Libro): SolicitudPrestamoBuilder
+    + conFechaDevolucion(fechaDevolucion: Date): SolicitudPrestamoBuilder
+    + conNotasEspeciales(notasEspeciales: String): SolicitudPrestamoBuilder
+    + conRenovacionAutomatica(renovacionAutomatica: boolean): SolicitudPrestamoBuilder
+    + conNumRenovaciones(numRenovaciones: int): SolicitudPrestamoBuilder
+    + construir(): SolicitudPrestamo
+    - validarCamposObligatorios(): void
+}
+
+class Estudiante
+class Libro
+
+SolicitudPrestamoBuilder --> SolicitudPrestamo : construye
+SolicitudPrestamo --> Estudiante
+SolicitudPrestamo --> Libro
+@enduml

@@ -1,0 +1,62 @@
+@startuml
+interface Usuario {
+    + getId(): String
+    + getNombre(): String
+    + getRol(): String
+    + puedeSolicitarPrestamo(): boolean
+}
+
+class Estudiante {
+    - id: String
+    - nombre: String
+    + getId(): String
+    + getNombre(): String
+    + getRol(): String
+    + puedeSolicitarPrestamo(): boolean
+}
+
+class Bibliotecario {
+    - id: String
+    - nombre: String
+    + getId(): String
+    + getNombre(): String
+    + getRol(): String
+    + puedeSolicitarPrestamo(): boolean
+}
+
+class Admin {
+    - id: String
+    - nombre: String
+    + getId(): String
+    + getNombre(): String
+    + getRol(): String
+    + puedeSolicitarPrestamo(): boolean
+}
+
+class Posgrado {
+    - id: String
+    - nombre: String
+    + getId(): String
+    + getNombre(): String
+    + getRol(): String
+    + puedeSolicitarPrestamo(): boolean
+}
+
+interface CreadorUsuario {
+    + crear(id: String, nombre: String): Usuario
+}
+
+class FabricaDeUsuarios {
+    - creadores: Map<String, CreadorUsuario>
+    + registrarTipo(tipo: String, creador: CreadorUsuario): void
+    + crearUsuario(tipo: String, id: String, nombre: String): Usuario
+}
+
+Usuario <|.. Estudiante
+Usuario <|.. Bibliotecario
+Usuario <|.. Admin
+Usuario <|.. Posgrado
+
+FabricaDeUsuarios --> Usuario : crea
+FabricaDeUsuarios --> CreadorUsuario : usa
+@enduml

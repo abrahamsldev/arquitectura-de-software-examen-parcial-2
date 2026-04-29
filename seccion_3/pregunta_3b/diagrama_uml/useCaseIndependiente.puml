@@ -1,0 +1,53 @@
+@startuml
+package "Use Cases" {
+    class RegistrarPrestamoUseCase {
+        - repositorioPrestamos: RepositorioPrestamos
+        - catalogoBiblioteca: CatalogoBiblioteca
+        - servicioPagos: ServicioPagos
+        - servicioDirectorio: ServicioDirectorio
+        - auditoriaLogger: AuditoriaLogger
+        + ejecutar(request: RegistrarPrestamoRequest): Prestamo
+    }
+
+    interface RepositorioPrestamos {
+        + guardar(prestamo: Prestamo): void
+        + buscarPorId(idPrestamo: String): Prestamo
+    }
+
+    interface CatalogoBiblioteca {
+        + buscarLibro(isbn: String): Libro
+    }
+
+    interface ServicioPagos {
+        + cobrarFianza(idEstudiante: String, monto: double): boolean
+    }
+
+    interface ServicioDirectorio {
+        + obtenerUsuarioPorId(idUsuario: String): Usuario
+    }
+}
+
+package "Entities" {
+    class Prestamo
+    class Libro
+    interface Usuario
+}
+
+package "Infrastructure" {
+    class RepositorioPrestamosMySQL
+    class CatalogoCETYSAdapter
+    class PagosBancariosAdapter
+    class DirectorioLDAPAdapter
+}
+
+RegistrarPrestamoUseCase --> RepositorioPrestamos
+RegistrarPrestamoUseCase --> CatalogoBiblioteca
+RegistrarPrestamoUseCase --> ServicioPagos
+RegistrarPrestamoUseCase --> ServicioDirectorio
+RegistrarPrestamoUseCase --> Prestamo
+
+RepositorioPrestamosMySQL ..|> RepositorioPrestamos
+CatalogoCETYSAdapter ..|> CatalogoBiblioteca
+PagosBancariosAdapter ..|> ServicioPagos
+DirectorioLDAPAdapter ..|> ServicioDirectorio
+@enduml

@@ -1,0 +1,13 @@
+# Compilados Java
+*.class
+
+# IDE
+.vscode/
+.idea/
+*.iml
+
+# Sistema
+.DS_Store
+
+# Out
+out/

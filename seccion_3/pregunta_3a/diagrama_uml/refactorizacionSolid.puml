@@ -1,0 +1,66 @@
+@startuml
+interface CatalogoBiblioteca {
+    + buscarLibro(isbn: String): Libro
+}
+
+interface ServicioNotificaciones {
+    + enviarNotificacion(destinatario: String, mensaje: String): void
+}
+
+interface ServicioReportes {
+    + generarReporte(): byte[]
+}
+
+interface ServicioAutenticacion {
+    + autenticar(usuario: String, password: String): Usuario
+}
+
+class ServicioPrestamos {
+    - catalogo: CatalogoBiblioteca
+    - auditoriaLogger: AuditoriaLogger
+    + prestarLibro(idUsuario: String, isbn: String): Prestamo
+}
+
+class ServicioDevoluciones {
+    - auditoriaLogger: AuditoriaLogger
+    + devolverLibro(idPrestamo: String): void
+}
+
+class ServicioMultas {
+    - auditoriaLogger: AuditoriaLogger
+    + registrarMulta(idUsuario: String, monto: double): Multa
+}
+
+class EmailNotificaciones {
+    + enviarNotificacion(destinatario: String, mensaje: String): void
+}
+
+class ReportePDFService {
+    + generarReporte(): byte[]
+}
+
+class DirectorioLDAPAdapter {
+    + autenticar(usuario: String, password: String): Usuario
+}
+
+class CatalogoCETYSAdapter {
+    + buscarLibro(isbn: String): Libro
+}
+
+class AuditoriaLogger {
+    - static instancia: AuditoriaLogger
+    - AuditoriaLogger()
+    + static getInstancia(): AuditoriaLogger
+    + registrar(evento: String, usuario: String): void
+}
+
+ServicioPrestamos --> CatalogoBiblioteca
+ServicioPrestamos --> AuditoriaLogger
+ServicioDevoluciones --> AuditoriaLogger
+ServicioMultas --> AuditoriaLogger
+
+ServicioNotificaciones <|.. EmailNotificaciones
+ServicioReportes <|.. ReportePDFService
+ServicioAutenticacion <|.. DirectorioLDAPAdapter
+CatalogoBiblioteca <|.. CatalogoCETYSAdapter
+@enduml

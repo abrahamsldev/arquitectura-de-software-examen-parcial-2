@@ -1,0 +1,52 @@
+@startuml
+actor Estudiante
+
+participant "Web App\n(C2 Container)" as WebApp
+participant "ControladorPrestamos\n(C3 Component)" as Controller
+participant "SolicitudPrestamoBuilder\n(Builder)" as Builder
+participant "RegistrarPrestamoUseCase\n(C3 Component)" as UseCase
+participant "DirectorioLDAPAdapter\n(Adapter)" as LDAP
+participant "CatalogoCETYSAdapter\n(Adapter)" as Catalogo
+participant "PagosBancariosAdapter\n(Adapter)" as Pagos
+participant "Sistema de Pagos Bancario\n(C1 Sistema externo)" as Banco
+participant "RepositorioPrestamos\n(Interface)" as Repo
+participant "RepositorioPrestamosMySQL\n(C3 Component)" as RepoMySQL
+database "Base de Datos\n(C2 Container)" as DB
+participant "AuditoriaLogger\n(Singleton)" as Logger
+
+Estudiante -> WebApp : Solicita préstamo
+WebApp -> Controller : POST /prestamos\nHTTPS / JSON
+
+Controller -> Builder : conEstudiante()
+Controller -> Builder : conLibro()
+Controller -> Builder : conFechaDevolucion()
+Controller -> Builder : construir()
+Builder --> Controller : SolicitudPrestamo válida
+
+Controller -> UseCase : ejecutar(request)
+
+UseCase -> LDAP : obtenerUsuarioPorId(idEstudiante)
+LDAP --> UseCase : Usuario validado
+
+UseCase -> Catalogo : buscarLibro(isbn)
+Catalogo --> UseCase : Libro disponible
+
+UseCase -> Pagos : cobrarFianza(idEstudiante, monto)
+Pagos -> Banco : POST /cobros\nREST / JSON firmado
+Banco --> Pagos : Cobro aprobado
+Pagos --> UseCase : true
+
+UseCase -> Repo : guardar(prestamo)
+Repo -> RepoMySQL : delega persistencia
+RepoMySQL -> DB : INSERT préstamo
+DB --> RepoMySQL : OK
+RepoMySQL --> Repo : OK
+Repo --> UseCase : OK
+
+UseCase -> Logger : getInstancia().registrar(evento, usuario)
+Logger --> UseCase : Evento registrado
+
+UseCase --> Controller : Prestamo registrado
+Controller --> WebApp : 201 Created
+WebApp --> Estudiante : Muestra confirmación
+@enduml

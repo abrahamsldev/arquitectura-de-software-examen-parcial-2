@@ -1,0 +1,1 @@
+El objetivo del patrón Factory es crear objetos Usuario sin que el código cliente conozca directamente las clases concretas Estudiante, Bibliotecario o Admin.

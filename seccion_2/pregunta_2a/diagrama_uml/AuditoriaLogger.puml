@@ -1,0 +1,14 @@
+@startuml
+class AuditoriaLogger {
+    - static instancia: AuditoriaLogger
+    - AuditoriaLogger()
+    + static getInstancia(): AuditoriaLogger
+    + registrar(evento: String, usuario: String): void
+}
+
+note right of AuditoriaLogger
+El constructor es privado.
+Solo puede existir una instancia
+compartida por todo el sistema.
+end note
+@enduml

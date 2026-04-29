@@ -1,0 +1,1 @@
+Una SolicitudPrestamo tiene campos obligatorios y opcionales. El patrón Builder permite construir el objeto de manera clara y validada.

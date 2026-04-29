@@ -1,0 +1,35 @@
+@startuml
+interface CatalogoBiblioteca {
+    + buscarLibro(isbn: String): Libro
+}
+
+class CatalogoCETYSService {
+    + consultarObra(codigoCETYS: String, formato: String): ResultadoSOAP
+}
+
+class CatalogoCETYSAdapter {
+    - catalogoCETYSService: CatalogoCETYSService
+    + CatalogoCETYSAdapter(catalogoCETYSService: CatalogoCETYSService)
+    + buscarLibro(isbn: String): Libro
+    - convertirResultadoALibro(resultado: ResultadoSOAP): Libro
+}
+
+class Libro {
+    - isbn: String
+    - titulo: String
+    - autor: String
+    - disponible: boolean
+}
+
+class ResultadoSOAP {
+    - codigo: String
+    - nombreObra: String
+    - autorPrincipal: String
+    - estado: String
+}
+
+CatalogoBiblioteca <|.. CatalogoCETYSAdapter
+CatalogoCETYSAdapter --> CatalogoCETYSService : adapta
+CatalogoCETYSService --> ResultadoSOAP : retorna
+CatalogoCETYSAdapter --> Libro : convierte a
+@enduml
